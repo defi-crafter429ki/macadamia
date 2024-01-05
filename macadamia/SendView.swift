@@ -93,7 +93,6 @@ struct SendView: View {
         
         Spacer()
         
-        
         Button(action: {
             vm.generateToken()
         }, label: {
@@ -111,7 +110,7 @@ struct SendView: View {
         .sheet(isPresented: $vm.showingShareSheet, content: {
             ShareSheet(items: ["test string cashuA"])
         })
-        
+
     }
     
     func copyToClipboard() {
@@ -154,16 +153,6 @@ class SendViewModel: ObservableObject {
     
     @Published var token:String?
     
-    var recipientDisplayName:String {
-        get {
-            if let name = recipientProfile?.name {
-                return name
-            } else {
-                return String(recipientProfile?.pubkey.prefix(10) ?? "Nostr User")
-            }
-        }
-    }
-    
     func fetchMintInfo() {
         mintList = []
         for mint in wallet.database.mints {
@@ -187,7 +176,7 @@ class SendViewModel: ObservableObject {
             do {
                 self.token = try await wallet.sendTokens(from:mint, amount: amount, memo:tokenMemo)
             } catch {
-                displayAlert(alert: AlertDetail(title: "Error", description: error.localizedDescription))
+                displayAlert(alert: AlertDetail(title: "Error", description: String(describing: error)))
             }
         }
     }
